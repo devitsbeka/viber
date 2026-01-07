@@ -5,6 +5,7 @@
 	"type": "module",
 	"scripts": {
 		"setup": "tsx scripts/setup.ts",
+		"setup:wizard": "tsx scripts/setup-wizard.ts",
 		"prepare": "husky",
 		"dev": "DEV_MODE=true vite",
 		"build": "tsc -b --incremental && vite build",
