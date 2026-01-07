@@ -218,7 +218,7 @@ export class RealtimeCodeFixer extends Assistant<Env> {
         env: Env,
         inferenceContext: InferenceContext,
         lightMode: boolean = false,
-        altPassModelOverride?: string,// = AIModels.GEMINI_2_5_FLASH,
+        altPassModelOverride?: string,// = AIModels.CLAUDE_4_5_HAIKU,
         agentActionNameOverride?: AgentActionKey,
         systemPrompt: string = SYSTEM_PROMPT,
         userPrompt: string = USER_PROMPT

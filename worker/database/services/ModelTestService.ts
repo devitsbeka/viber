@@ -173,15 +173,11 @@ export class ModelTestService extends BaseService {
 
     /**
      * Get a simple test model for a given provider
+     * Claude-only configuration - only Anthropic provider supported
      */
     private getTestModelForProvider(provider: string): string | null {
         const testModels: Record<string, string> = {
-            'openai': AIModels.OPENAI_5_MINI,
-            'anthropic': AIModels.CLAUDE_4_SONNET,
-            'google-ai-studio': AIModels.GEMINI_2_5_FLASH,
-            'gemini': AIModels.GEMINI_2_5_FLASH,
-            // 'openrouter': AIModels.OPENROUTER_QWEN_3_CODER, // Removed - not available
-            // 'cerebras': AIModels.CEREBRAS_GPT_OSS
+            'anthropic': AIModels.CLAUDE_4_5_HAIKU,
         };
 
         return testModels[provider] || null;

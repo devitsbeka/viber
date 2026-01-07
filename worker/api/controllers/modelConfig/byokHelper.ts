@@ -47,12 +47,9 @@ export function getPlatformEnabledProviders(env: Env): string[] {
     }
 	const enabledProviders: string[] = [];
 
+	// Claude-only configuration - only Anthropic provider
 	const providerList = [
 		'anthropic',
-		'openai',
-		'google-ai-studio',
-		'cerebras',
-		'groq',
 	];
 
 	for (const provider of providerList) {
