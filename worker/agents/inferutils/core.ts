@@ -283,7 +283,7 @@ async function getApiKey(
 
 export async function getConfigurationForModel(
     modelConfig: AIModelConfig,
-    env: Env, 
+    env: Env,
     userId: string,
     runtimeOverrides?: InferenceRuntimeOverrides,
 ): Promise<{
@@ -291,46 +291,17 @@ export async function getConfigurationForModel(
     apiKey: string,
     defaultHeaders?: Record<string, string>,
 }> {
-    let providerForcedOverride: AIGatewayProviders | undefined;
-    if (modelConfig.directOverride) {
-        switch(modelConfig.provider) {
-            case 'openrouter':
-                return {
-                    baseURL: 'https://openrouter.ai/api/v1',
-                    apiKey: env.OPENROUTER_API_KEY,
-                };
-            case 'google-ai-studio':
-                return {
-                    baseURL: 'https://generativelanguage.googleapis.com/v1beta/openai/',
-                    apiKey: env.GOOGLE_AI_STUDIO_API_KEY,
-                };
-            case 'anthropic':
-                return {
-                    baseURL: 'https://api.anthropic.com/v1/',
-                    apiKey: env.ANTHROPIC_API_KEY,
-                };
-            default:
-                providerForcedOverride = modelConfig.provider as AIGatewayProviders;
-                break;
-        }
+    // Claude-only: Always use Anthropic API directly
+    // Get API key from runtime overrides or environment
+    const apiKey = runtimeOverrides?.userApiKeys?.['anthropic'] || env.ANTHROPIC_API_KEY;
+
+    if (!apiKey) {
+        throw new Error('ANTHROPIC_API_KEY is required but not configured');
     }
 
-    const gatewayOverride = runtimeOverrides?.aiGatewayOverride;
-    const baseURL = await buildGatewayUrl(env, providerForcedOverride, gatewayOverride);
-
-    const gatewayToken = gatewayOverride?.token ?? env.CLOUDFLARE_AI_GATEWAY_TOKEN;
-
-    // Try to find API key of type <PROVIDER>_API_KEY else default to gateway token
-    const apiKey = await getApiKey(modelConfig.provider, env, userId, runtimeOverrides);
-
-    // AI Gateway wholesaling: when using BYOK provider key + platform gateway token
-    const defaultHeaders = gatewayToken && apiKey !== gatewayToken ? {
-        'cf-aig-authorization': `Bearer ${gatewayToken}`,
-    } : undefined;
     return {
-        baseURL,
+        baseURL: 'https://api.anthropic.com/v1/',
         apiKey,
-        defaultHeaders
     };
 }
 
